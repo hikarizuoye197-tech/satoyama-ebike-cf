@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>山県eバイク クラファン案（柿BUSHI版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@500;700&display=swap">
+<style>
+/* Layout: クラファンの1プロジェクト画面。上に絵と進み具合、下は左に本文・右にリターン。スマホは1列＋下に支援ボタン */
+:root{
+  --bg:#ffffff;
+  --surface:#f3f6f2;
+  --ink:#1c2e24;
+  --muted:#5d6e63;
+  --line:#dce4dc;
+  --accent:#2f7d4a;      /* 杉の葉 */
+  --accent-ink:#ffffff;
+  --accent-soft:#e4f1e7;
+  --kaki:#c8571f;        /* 柿 */
+  --kaki-soft:#fbeadf;
+  --sakura:#c94f78;      /* 桜（文字用に濃いめ） */
+  --sakura-soft:#fcecf1;
+  --memo:#8f6200;
+  --memo-bg:#fff6dc;
+  --c1:#2f7d4a; --c2:#c8571f; --c3:#3b78b8; --c4:#d39a26; --c5:#7a62c9; --c6:#3f9e95; --c7:#8a978e;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --f-num:"Outfit","Zen Kaku Gothic New",system-ui,sans-serif;
+  --r:10px;
+}
+/* 白い背景に固定（ダークモードでも白のまま） */
+:root{color-scheme:light}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;line-height:1.4;margin:0}
+p{margin:0}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+.proto{background:var(--memo-bg);color:var(--memo);font-size:13px;border-bottom:1px solid var(--line)}
+.proto .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:8px}
+.proto button{font:inherit;font-weight:700;color:var(--memo);background:transparent;border:1px solid currentColor;border-radius:999px;padding:2px 12px;cursor:pointer}
+.proto button:focus-visible{outline:2px solid var(--memo);outline-offset:2px}
+
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.site{font-weight:900;letter-spacing:.04em;font-size:15px}
+.site small{font-weight:500;color:var(--muted);margin-left:8px;font-size:12px}
+.crumb{font-size:12px;color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;padding-block:28px 8px;align-items:start}
+.cat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tag.k{background:var(--kaki-soft);color:var(--kaki)}
+.tag.sk{background:var(--sakura-soft);color:var(--sakura)}
+.spring{background:var(--sakura-soft);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.spring h2{border-left-color:var(--sakura)}
+.autumn{background:var(--kaki-soft);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.autumn h2{border-left-color:var(--kaki)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin:0}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.badge.sk{background:var(--sakura)}
+.ptitle{font-size:clamp(21px,2.6vw,28px);font-weight:900;letter-spacing:.01em;margin-bottom:16px}
+.art{border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;max-width:100%;background:#d6ebf3;position:relative}
+.art svg{display:block;width:100%;height:100%}
+.art .slide{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.art .slide.on{opacity:1}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.art .cap{position:absolute;left:10px;bottom:10px;font-size:12px;line-height:1.4;color:#fff;background:rgba(20,32,25,.62);border-radius:6px;padding:3px 9px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#d6ebf3;aspect-ratio:3/2}
+.thumbs button[aria-pressed="true"]{border-color:var(--accent)}
+.thumbs button:focus-visible{outline:3px solid var(--kaki);outline-offset:2px}
+.thumbs img,.thumbs svg{display:block;width:100%;height:100%;object-fit:cover}
+.photos{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.photos figcaption{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.6}
+.owner{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
+.ava{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+
+.stats{display:flex;flex-direction:column;gap:18px;padding-top:4px}
+.lbl{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.big{font-size:36px;font-weight:700;line-height:1.1}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:38%;background:var(--accent);border-radius:999px}
+.goal{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.goal b{color:var(--accent);font-family:var(--f-num);font-size:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:14px}
+.pair .v{font-size:26px;font-weight:700;line-height:1.2}
+.pair .v small{font-size:13px;font-family:var(--f-body);margin-left:2px}
+.cta{display:block;width:100%;text-align:center;font:inherit;font-weight:900;font-size:16px;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent);border:0;border-radius:var(--r);padding:14px;cursor:pointer;text-decoration:none}
+.cta:hover{filter:brightness(1.06)}
+.cta:focus-visible,.rw:focus-visible,.tabs button:focus-visible{outline:3px solid var(--kaki);outline-offset:2px}
+.method{font-size:12px;color:var(--muted);line-height:1.6}
+.method b{color:var(--ink)}
+
+.memo{border:1px dashed var(--memo);background:var(--memo-bg);color:var(--memo);border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+.memo::before{content:"メモ";font-weight:900;margin-right:8px;letter-spacing:.08em}
+.hide-memo .memo{display:none}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .cnt{font-family:var(--f-num);font-size:12px;margin-left:4px;color:var(--muted)}
+
+.body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;padding-block:28px 64px;align-items:start}
+.story{display:flex;flex-direction:column;gap:40px;max-width:680px;min-width:0}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec h2{font-size:20px;font-weight:900;padding-left:12px;border-left:4px solid var(--accent)}
+.lead{font-size:17px;font-weight:700;line-height:1.75}
+
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who div{background:var(--surface);border-radius:var(--r);padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.who h3{font-size:15px}
+.who p{font-size:14px;line-height:1.7}
+.who .rank{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.06em;border-radius:4px;padding:1px 8px;background:var(--accent);color:var(--accent-ink)}
+.who .rank.sub{background:var(--line);color:var(--ink)}
+
+/* 1日の流れ */
+.day{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.day li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day li:last-child{border-bottom:0}
+.day .t{font-family:var(--f-num);font-weight:700;color:var(--accent);font-size:16px}
+.day h3{font-size:15px}
+.day p{font-size:14px;color:var(--muted);line-height:1.7}
+.day .opt{font-size:11px;font-weight:700;color:var(--kaki);border:1px solid var(--kaki);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.partner{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.partner .kind{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.partner h3{font-size:15px}
+.partner p{font-size:13px;line-height:1.65;color:var(--muted)}
+
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px}
+.stack span{display:block;height:100%}
+.legend{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;font-size:14px;align-items:center}
+.dot{width:10px;height:10px;border-radius:3px}
+.legend .amt{text-align:right}
+.legend .tot{border-top:1px solid var(--line);padding-top:6px;font-weight:700}
+
+.en{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.en h2{border-left:0;padding-left:0;font-size:18px}
+.en p{font-size:14px;line-height:1.7}
+
+.sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sched li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sched li:last-child{border-bottom:0}
+.sched .when{font-weight:700;color:var(--accent)}
+.sched .now .when{color:var(--kaki)}
+
+.qa{display:flex;flex-direction:column;gap:12px}
+.qa div{background:var(--surface);border-radius:var(--r);padding:14px 16px}
+.qa h3{font-size:14px;margin-bottom:4px}
+.qa p{font-size:14px}
+
+.returns{display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px)}
+.returns > h2{font-size:16px;font-weight:900}
+.rw{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.rw:hover{border-color:var(--accent)}
+.rw[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.rw .price{font-size:22px;font-weight:700;line-height:1.2}
+.rw h3{font-size:15px}
+.rw p{font-size:13px;color:var(--muted);line-height:1.65}
+.rw .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.rw .meta b{color:var(--ink);font-family:var(--f-num)}
+.rw .pick{display:none;font-size:13px;font-weight:700;color:var(--accent)}
+.rw[aria-pressed="true"] .pick{display:block}
+.rw.hot{border-color:var(--kaki)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--bg);background:var(--kaki);border-radius:4px;padding:1px 8px}
+.badge.fam{background:var(--c3)}
+.badge.en{background:var(--c5);border:0;padding:1px 8px;display:inline}
+.toast{font-size:13px;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:10px 12px;font-weight:700}
+
+.mbar{display:none}
+
+@media (max-width:860px){
+  .hero,.body{grid-template-columns:minmax(0,1fr);gap:24px}
+  .returns{position:static}
+  .partners{grid-template-columns:minmax(0,1fr)}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:12px;align-items:center;background:var(--bg);border-top:1px solid var(--line);
+    padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .mbar .cta{flex:1;padding:12px}
+  .mbar .m{font-size:12px;color:var(--muted);line-height:1.4;white-space:nowrap}
+  .mbar .m b{display:block;font-family:var(--f-num);font-size:16px;color:var(--ink)}
+  .body{padding-bottom:110px}
+}
+@media (max-width:520px){
+  .who{grid-template-columns:minmax(0,1fr)}
+  .sched li{grid-template-columns:84px 1fr}
+  .day li{grid-template-columns:52px 1fr}
+  .big{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto">
+  <div class="wrap">
+    <span>試作です。実際のクラファンサイトではありません。金額・日程・リターン・協力先はすべて仮です。</span>
+    <a href="index.html" style="color:inherit;font-weight:700">元の版を見る</a>
+    <button type="button" id="memoToggle" aria-pressed="true">メモを隠す</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="site">クラファン画面のイメージ<small>（サイト名は未定）</small></div>
+    <div class="crumb">地域 › 岐阜県 › 山県市</div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="cat">
+        <span class="tag">里山を守る</span>
+        <span class="tag">アウトドア</span>
+        <span class="tag k">インバウンド</span>
+        <span class="tag sk">春は桜並木</span>
+        <span class="tag k">柿渋染め</span>
+      </div>
+      <h1 class="ptitle">いまなら、まだ残っている。岐阜・山県の里山をeバイクでめぐる「SATOYAMA体験」をつくり、この風景を次の世代へ残したい！</h1>
+      <div class="art" aria-roledescription="スライド" aria-label="プロジェクトの写真">
+        <figure class="slide on" style="margin:0"><img src="photos/hero1_shiba_tanbo.jpg" alt="稲刈りのあとの田んぼと杉の山を背に、田んぼ道を歩く柴犬" width="1125" height="750"><figcaption class="cap">稲刈りが終わった11月の田んぼ道</figcaption></figure>
+        <figure class="slide" style="margin:0"><img src="photos/hero2_shiba_yama.jpg" alt="紅葉がはじまった山のふもとの田んぼと、道を歩く柴犬" width="1125" height="750" loading="lazy"><figcaption class="cap">山のふもとまで田んぼが広がる</figcaption></figure>
+        <figure class="slide" style="margin:0"><img src="photos/hero3_tanbo.jpg" alt="青空の下、稲刈りのあとの田んぼと、紅葉の山なみ" width="1125" height="750" loading="lazy"><figcaption class="cap">青空と、色づきはじめた里山</figcaption></figure>
+        <div class="slide" role="img" aria-label="山あいの棚田と茅葺きの古民家のあいだの道を、eバイク2台が走っているイラスト">
+        <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4e2ef"/><stop offset="1" stop-color="#f0f6ef"/></linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#sky)"/>
+          <!-- 遠い山 -->
+          <path d="M0 190 L110 120 L200 165 L320 90 L430 160 L540 110 L640 165 L740 125 L800 150 L800 280 L0 280Z" fill="#9fbfa6"/>
+          <!-- 近い杉山 -->
+          <path d="M0 230 L140 175 L260 215 L380 170 L520 220 L640 180 L800 210 L800 300 L0 300Z" fill="#4f8a5f"/>
+          <g fill="#3d7450">
+            <path d="M60 230 l14 -40 l14 40z"/><path d="M95 222 l12 -34 l12 34z"/><path d="M300 215 l14 -40 l14 40z"/><path d="M335 210 l12 -36 l12 36z"/>
+            <path d="M560 222 l14 -40 l14 40z"/><path d="M600 215 l12 -34 l12 34z"/><path d="M700 220 l14 -40 l14 40z"/>
+          </g>
+          <!-- 棚田 -->
+          <path d="M0 262 C120 256 220 266 360 260 L360 282 C220 288 120 278 0 284Z" fill="#9bc96f"/>
+          <path d="M0 284 C120 278 220 288 360 282 L360 304 C220 310 120 300 0 306Z" fill="#b2d686"/>
+          <path d="M0 306 C120 300 220 310 360 304 L360 326 C220 332 120 322 0 328Z" fill="#9bc96f"/>
+          <g stroke="#e8f4dc" stroke-width="2" fill="none" opacity=".9">
+            <path d="M0 284 C120 278 220 288 360 282"/><path d="M0 306 C120 300 220 310 360 304"/><path d="M0 328 C120 322 220 332 360 326"/>
+          </g>
+          <!-- 古民家 -->
+          <g transform="translate(560 228)">
+            <rect x="0" y="40" width="150" height="56" fill="#efe6d4"/>
+            <rect x="0" y="40" width="150" height="56" fill="none" stroke="#5a3f2c" stroke-width="3"/>
+            <path d="M44 40 v56 M106 40 v56" stroke="#5a3f2c" stroke-width="3"/>
+            <rect x="58" y="62" width="34" height="34" fill="#5a3f2c"/>
+            <path d="M-22 44 L36 -6 L114 -6 L172 44Z" fill="#b38a4a"/>
+            <path d="M-22 44 L36 -6 L114 -6 L172 44" fill="none" stroke="#8b6631" stroke-width="3"/>
+            <path d="M44 -6 L54 -20 L96 -20 L106 -6Z" fill="#8b6631"/>
+          </g>
+          <!-- 桜の木 -->
+          <g transform="translate(400 326)">
+            <rect x="-3" y="-40" width="6" height="40" fill="#5a3f2c"/>
+            <circle cx="0" cy="-58" r="26" fill="#f5b8c9"/><circle cx="-18" cy="-46" r="16" fill="#f2a3b9"/><circle cx="18" cy="-48" r="17" fill="#f8cad7"/>
+          </g>
+          <g fill="#f7c1d0">
+            <ellipse cx="300" cy="230" rx="4" ry="2.5" transform="rotate(30 300 230)"/>
+            <ellipse cx="440" cy="250" rx="4" ry="2.5" transform="rotate(-20 440 250)"/>
+            <ellipse cx="350" cy="205" rx="4" ry="2.5" transform="rotate(50 350 205)"/>
+          </g>
+          <!-- 柿の木 -->
+          <g transform="translate(470 300)">
+            <rect x="-3" y="-46" width="6" height="46" fill="#5a3f2c"/>
+            <circle cx="0" cy="-62" r="28" fill="#6e9b4f"/><circle cx="-18" cy="-50" r="16" fill="#5f8e43"/><circle cx="18" cy="-52" r="17" fill="#79a85a"/>
+            <g fill="#e8742c"><circle cx="-10" cy="-66" r="4"/><circle cx="8" cy="-58" r="4"/><circle cx="16" cy="-72" r="4"/><circle cx="-20" cy="-50" r="4"/><circle cx="2" cy="-44" r="4"/></g>
+          </g>
+          <!-- 手前の草地と道 -->
+          <path d="M0 330 C200 322 380 340 560 326 C680 318 760 322 800 320 L800 450 L0 450Z" fill="#86bb6c"/>
+          <path d="M0 350 C200 342 380 362 560 346 C680 338 760 342 800 340 L800 364 C700 366 600 372 470 374 C300 378 160 364 0 372Z" fill="#e6dcc6"/>
+          <!-- 小川 -->
+          <path d="M0 400 C160 392 340 412 520 398 C660 388 750 394 800 392 L800 418 C700 420 600 428 470 430 C300 432 160 420 0 428Z" fill="#7fc2d8"/>
+          <!-- 自転車1 -->
+          <g transform="translate(250 356)" stroke="#1c2e24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="0" cy="0" r="16"/><circle cx="56" cy="0" r="16"/>
+            <path d="M0 0 L20 -24 L46 -24 L56 0 M20 -24 L28 0 L0 0 M28 0 L46 -24 M44 -32 L50 -32 M18 -30 L24 -30"/>
+            <rect x="22" y="-22" width="14" height="7" rx="2" fill="#2f7d4a" stroke="none"/>
+            <path d="M22 -32 L30 -58 L44 -34" stroke="#3b78b8" stroke-width="7"/>
+            <circle cx="32" cy="-68" r="8" fill="#f2d2b6" stroke="none"/>
+            <path d="M24 -72 a8 8 0 0 1 16 0z" fill="#c8571f" stroke="none"/>
+          </g>
+          <!-- 自転車2（子ども） -->
+          <g transform="translate(350 360) scale(.82)" stroke="#1c2e24" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="0" cy="0" r="16"/><circle cx="56" cy="0" r="16"/>
+            <path d="M0 0 L20 -24 L46 -24 L56 0 M20 -24 L28 0 L0 0 M28 0 L46 -24 M44 -32 L50 -32 M18 -30 L24 -30"/>
+            <rect x="22" y="-22" width="14" height="7" rx="2" fill="#2f7d4a" stroke="none"/>
+            <path d="M22 -32 L30 -58 L44 -34" stroke="#d39a26" stroke-width="7"/>
+            <circle cx="32" cy="-68" r="8" fill="#e8c3a2" stroke="none"/>
+            <path d="M24 -72 a8 8 0 0 1 16 0z" fill="#2f7d4a" stroke="none"/>
+          </g>
+        </svg>
+        <span class="cap">ツアーのイメージ（イラスト）</span>
+        </div>
+      </div>
+      <div class="thumbs" aria-label="写真を選ぶ">
+        <button type="button" aria-pressed="true" aria-label="写真1：田んぼ道を歩く柴犬"><img src="photos/hero1_shiba_tanbo.jpg" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="写真2：山のふもとの田んぼ"><img src="photos/hero2_shiba_yama.jpg" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="写真3：青空と里山"><img src="photos/hero3_tanbo.jpg" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="イラスト：ツアーのイメージ"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4e2ef"/><stop offset="1" stop-color="#f0f6ef"/></linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#sky2)"/>
+          <!-- 遠い山 -->
+          <path d="M0 190 L110 120 L200 165 L320 90 L430 160 L540 110 L640 165 L740 125 L800 150 L800 280 L0 280Z" fill="#9fbfa6"/>
+          <!-- 近い杉山 -->
+          <path d="M0 230 L140 175 L260 215 L380 170 L520 220 L640 180 L800 210 L800 300 L0 300Z" fill="#4f8a5f"/>
+          <g fill="#3d7450">
+            <path d="M60 230 l14 -40 l14 40z"/><path d="M95 222 l12 -34 l12 34z"/><path d="M300 215 l14 -40 l14 40z"/><path d="M335 210 l12 -36 l12 36z"/>
+            <path d="M560 222 l14 -40 l14 40z"/><path d="M600 215 l12 -34 l12 34z"/><path d="M700 220 l14 -40 l14 40z"/>
+          </g>
+          <!-- 棚田 -->
+          <path d="M0 262 C120 256 220 266 360 260 L360 282 C220 288 120 278 0 284Z" fill="#9bc96f"/>
+          <path d="M0 284 C120 278 220 288 360 282 L360 304 C220 310 120 300 0 306Z" fill="#b2d686"/>
+          <path d="M0 306 C120 300 220 310 360 304 L360 326 C220 332 120 322 0 328Z" fill="#9bc96f"/>
+          <g stroke="#e8f4dc" stroke-width="2" fill="none" opacity=".9">
+            <path d="M0 284 C120 278 220 288 360 282"/><path d="M0 306 C120 300 220 310 360 304"/><path d="M0 328 C120 322 220 332 360 326"/>
+          </g>
+          <!-- 古民家 -->
+          <g transform="translate(560 228)">
+            <rect x="0" y="40" width="150" height="56" fill="#efe6d4"/>
+            <rect x="0" y="40" width="150" height="56" fill="none" stroke="#5a3f2c" stroke-width="3"/>
+            <path d="M44 40 v56 M106 40 v56" stroke="#5a3f2c" stroke-width="3"/>
+            <rect x="58" y="62" width="34" height="34" fill="#5a3f2c"/>
+            <path d="M-22 44 L36 -6 L114 -6 L172 44Z" fill="#b38a4a"/>
+            <path d="M-22 44 L36 -6 L114 -6 L172 44" fill="none" stroke="#8b6631" stroke-width="3"/>
+            <path d="M44 -6 L54 -20 L96 -20 L106 -6Z" fill="#8b6631"/>
+          </g>
+          <!-- 桜の木 -->
+          <g transform="translate(400 326)">
+            <rect x="-3" y="-40" width="6" height="40" fill="#5a3f2c"/>
+            <circle cx="0" cy="-58" r="26" fill="#f5b8c9"/><circle cx="-18" cy="-46" r="16" fill="#f2a3b9"/><circle cx="18" cy="-48" r="17" fill="#f8cad7"/>
+          </g>
+          <g fill="#f7c1d0">
+            <ellipse cx="300" cy="230" rx="4" ry="2.5" transform="rotate(30 300 230)"/>
+            <ellipse cx="440" cy="250" rx="4" ry="2.5" transform="rotate(-20 440 250)"/>
+            <ellipse cx="350" cy="205" rx="4" ry="2.5" transform="rotate(50 350 205)"/>
+          </g>
+          <!-- 柿の木 -->
+          <g transform="translate(470 300)">
+            <rect x="-3" y="-46" width="6" height="46" fill="#5a3f2c"/>
+            <circle cx="0" cy="-62" r="28" fill="#6e9b4f"/><circle cx="-18" cy="-50" r="16" fill="#5f8e43"/><circle cx="18" cy="-52" r="17" fill="#79a85a"/>
+            <g fill="#e8742c"><circle cx="-10" cy="-66" r="4"/><circle cx="8" cy="-58" r="4"/><circle cx="16" cy="-72" r="4"/><circle cx="-20" cy="-50" r="4"/><circle cx="2" cy="-44" r="4"/></g>
+          </g>
+          <!-- 手前の草地と道 -->
+          <path d="M0 330 C200 322 380 340 560 326 C680 318 760 322 800 320 L800 450 L0 450Z" fill="#86bb6c"/>
+          <path d="M0 350 C200 342 380 362 560 346 C680 338 760 342 800 340 L800 364 C700 366 600 372 470 374 C300 378 160 364 0 372Z" fill="#e6dcc6"/>
+          <!-- 小川 -->
+          <path d="M0 400 C160 392 340 412 520 398 C660 388 750 394 800 392 L800 418 C700 420 600 428 470 430 C300 432 160 420 0 428Z" fill="#7fc2d8"/>
+          <!-- 自転車1 -->
+          <g transform="translate(250 356)" stroke="#1c2e24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="0" cy="0" r="16"/><circle cx="56" cy="0" r="16"/>
+            <path d="M0 0 L20 -24 L46 -24 L56 0 M20 -24 L28 0 L0 0 M28 0 L46 -24 M44 -32 L50 -32 M18 -30 L24 -30"/>
+            <rect x="22" y="-22" width="14" height="7" rx="2" fill="#2f7d4a" stroke="none"/>
+            <path d="M22 -32 L30 -58 L44 -34" stroke="#3b78b8" stroke-width="7"/>
+            <circle cx="32" cy="-68" r="8" fill="#f2d2b6" stroke="none"/>
+            <path d="M24 -72 a8 8 0 0 1 16 0z" fill="#c8571f" stroke="none"/>
+          </g>
+          <!-- 自転車2（子ども） -->
+          <g transform="translate(350 360) scale(.82)" stroke="#1c2e24" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="0" cy="0" r="16"/><circle cx="56" cy="0" r="16"/>
+            <path d="M0 0 L20 -24 L46 -24 L56 0 M20 -24 L28 0 L0 0 M28 0 L46 -24 M44 -32 L50 -32 M18 -30 L24 -30"/>
+            <rect x="22" y="-22" width="14" height="7" rx="2" fill="#2f7d4a" stroke="none"/>
+            <path d="M22 -32 L30 -58 L44 -34" stroke="#d39a26" stroke-width="7"/>
+            <circle cx="32" cy="-68" r="8" fill="#e8c3a2" stroke="none"/>
+            <path d="M24 -72 a8 8 0 0 1 16 0z" fill="#2f7d4a" stroke="none"/>
+          </g>
+        </svg></button>
+      </div>
+      <div class="owner"><span class="ava">BD</span><span>実行者：BEYOND DESTINATIONS（岐阜の大学生チーム）</span></div>
+    </div>
+
+    <aside class="stats" aria-label="支援の状況">
+      <div>
+        <div class="lbl">現在の支援総額（例）</div>
+        <div class="big num">¥456,000</div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <div class="goal"><span><b>38%</b> 達成</span><span>目標 <span class="num">¥1,200,000</span></span></div>
+      </div>
+      <div class="pair">
+        <div><div class="lbl">支援者</div><div class="v num">37<small>人</small></div></div>
+        <div><div class="lbl">残り</div><div class="v num">21<small>日</small></div></div>
+      </div>
+      <a class="cta" href="#returns">このプロジェクトを支援する</a>
+      <p class="method"><b>All-or-Nothing方式</b>：目標金額に届いた場合だけ、支援が成立します。届かなければ支援金は全額返ってきます。<br>募集期間：2027年1月15日〜2月28日（仮）</p>
+      <p class="memo">支援者・残り日数・支援額は見た目の例。3月下旬の桜に自転車を間に合わせるため、募集は1月中旬〜2月末にした（3月に購入）。</p>
+    </aside>
+  </section>
+
+  <nav class="tabs" aria-label="ページ内の切り替え">
+    <div class="wrap" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="story">ストーリー</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="report">活動報告<span class="cnt">3</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="cheer">応援コメント<span class="cnt">12</span></button>
+    </div>
+  </nav>
+
+  <div class="wrap body">
+    <article class="story" id="tab-story">
+      <section class="sec">
+        <p class="lead">田んぼがあり、杉の山があり、茅葺きの家がある。岐阜県山県市には、日本の里山の風景がまだぎりぎり残っています。でも、手入れをする人は年々へっていて、このままでは10年後に同じ景色が見られるかわかりません。</p>
+        <p>はじめまして。岐阜の大学で地域と観光について学びながら、BEYOND DESTINATIONSという名前で「ひとりでは行けない岐阜の自然」を案内する体験づくりをしている学生チームです。</p>
+        <p>里山を守るには、そこに人が来て、お金が落ちて、手入れを続ける理由が生まれることが必要だと考えました。そこで、ガイド付きのeバイクで里山をめぐる「SATOYAMA体験」を始めます。このクラファンでは、そのためのeバイク4台をそろえます。</p>
+      </section>
+
+      <figure class="photos">
+        <img src="photos/story1_shiba.jpg" alt="杉の山を背に、刈り取りのあとの田んぼのあぜを歩く柴犬" width="720" height="900" loading="lazy">
+        <img src="photos/story2_michi.jpg" alt="朝の光がさす、田んぼと山のあいだの細い道を歩く柴犬" width="720" height="900" loading="lazy">
+        <figcaption>2026年11月、稲刈りが終わったあとの田んぼ道。こんな道を、eバイクでゆっくり走ります。</figcaption>
+      </figure>
+      <p class="memo">写真は11月30日に撮ったもの（犬入り）。上の大きな画像は、写真3枚とイラストを下の小さい画像で切り替えられる。</p>
+
+      <section class="sec">
+        <h2>来てほしい人</h2>
+        <div class="who">
+          <div>
+            <span class="rank">いちばん来てほしい</span>
+            <h3>海外からの旅行者</h3>
+            <p>「SATOYAMA」は海外でも知られた言葉です。京都や高山とはちがう、人が暮らしている本物の里山を見たい人に、英語でも案内します。</p>
+          </div>
+          <div>
+            <span class="rank sub">あわせて来てほしい</span>
+            <h3>都会の家族</h3>
+            <p>名古屋から1時間ほど。田んぼや山の暮らしを、子どもに一度は見せておきたい家族に。小学4年生から一緒に走れます。</p>
+          </div>
+        </div>
+        <p class="memo">クラファンの支援者はほとんどが日本の人。海外の旅行者は「支援者」より「あとで来る参加者」として考え、下に英語の案内を少しだけ入れた。</p>
+      </section>
+
+      <section class="sec">
+        <h2>eバイクでめぐる、里山の1日（例）</h2>
+        <ol class="day">
+          <li><span class="t">9:30</span><div><h3>古民家の前に集合</h3><p>現地集合です。前の晩に古民家民宿に泊まれば、朝は歩いて集合できます。</p></div></li>
+          <li><span class="t">10:00</span><div><h3>乗り方の練習と、里山の話</h3><p>ガイドが、この集落の田んぼや山がどう守られてきたかを話します。</p></div></li>
+          <li><span class="t">10:30</span><div><h3>棚田と集落をライド</h3><p>坂道もeバイクなら楽です。農家さんの畑や、炭焼き小屋に立ち寄ります。</p></div></li>
+          <li><span class="t">12:30</span><div><h3>地元のジビエレストランでランチ<span class="opt">オプション</span></h3><p>この山でとれた鹿や猪の料理。獣害で困る里山と、命をいただくことの両方を知る時間です。</p></div></li>
+          <li><span class="t">14:00</span><div><h3>里山の手入れを少しだけ体験</h3><p>竹を切る、草を刈るなど、地域の方と一緒に30分ほど。</p></div></li>
+          <li><span class="t">14:45</span><div><h3>工房「柿BUSHI」で柿渋染め<span class="opt">オプション</span></h3><p>世界でも山県市にしかない「伊自良大実柿」の柿渋で、手ぬぐいを染めます。染めた手ぬぐいはお持ち帰りいただけます。</p></div></li>
+          <li><span class="t">16:00</span><div><h3>解散</h3><p>柿渋染めをしない方は15:00に解散です。そのまま古民家民宿にもう1泊することもできます。</p></div></li>
+        </ol>
+      </section>
+
+      <section class="sec spring">
+        <h2>最初の春は、鳥羽川の桜並木から</h2>
+        <p>山県市を流れる鳥羽川の土手には、車の入れない道に沿って約570本の桜が並んでいます。満開の時期でも、名所のような人混みはありません。eバイクが届く最初の春は、この桜並木を走るライドから始めます。</p>
+        <p>桜の下を走ったあとは、そのまま里山のほうへ。桜並木は「里山の入り口」です。春に来てくれた人に、5月の田植え、秋の稲刈りと柿の季節にも、また来てもらえるようにします。</p>
+        <dl class="specs">
+          <dt>時期</dt><dd>2027年3月下旬〜4月上旬（開花に合わせて決めます）</dd>
+          <dt>距離</dt><dd>約6km（並木の一周は5,730m）</dd>
+          <dt>時間</dt><dd>約2時間</dd>
+          <dt>人数</dt><dd>1回4名まで・現地集合</dd>
+        </dl>
+        <p class="memo">桜の本数・植えた経緯・管理者（市か県か）はまだ未確認。並木の道を有料ツアーで使ってよいか、山県市（まちづくり・企業支援課）に確認が必要。海外の人にとって桜は里山以上に強い入り口なので、写真は桜を一番に使う手もある。</p>
+      </section>
+
+      <section class="sec autumn">
+        <h2>世界でここにしかない柿で、自分の手ぬぐいを染める</h2>
+        <p>山県市の旧伊自良村の北部には、「伊自良大実柿（いじらおおみがき）」という、とても渋の強い柿があります。世界でもこの地域にしかなく、飛騨・美濃伝統野菜にも認証されている柿です。</p>
+        <p>この柿からつくる「伊自良柿渋」は、地元の方々の協力で半世紀ぶりに復活しました。ライドの途中で工房「柿BUSHI」に立ち寄り、柿渋染めの職人さんに教わりながら、絞りで柄をつけた自分だけの手ぬぐいを染めます。里山の柿の木を見て、その柿で染める。里山の暮らしが、そのまま手元に残る体験です。</p>
+        <dl class="specs">
+          <dt>場所</dt><dd>柿BUSHIの工房（山県市平井）</dd>
+          <dt>染めるもの</dt><dd>手ぬぐい（エコバッグなどへの変更もご相談ください）</dd>
+          <dt>人数</dt><dd>1回4名まで</dd>
+          <dt>服装</dt><dd>柿渋は付くと取れないので、汚れてもよい服でお越しください</dd>
+        </dl>
+        <p class="memo">柿BUSHIの公式の体験料は、手ぬぐい2,150円・エコバッグ小2,500円（税込、1人あたり）。予約は前日まで、工房は不定休。ツアーに組み込むときの料金・所要時間・受け入れられる回数、工房までのコース（鳥羽川や里山のルートからの距離）は、オーナーの加藤慶さんに相談が必要。名前と写真を載せるのも了解をもらってから。干し柿（伊自良大実連柿）の季節の秋〜冬に合わせると、柿の話がつながる。</p>
+      </section>
+
+      <section class="sec">
+        <h2>一緒につくる地域の人たち</h2>
+        <div class="partners">
+          <div class="partner"><span class="kind">ジビエレストラン</span><h3>（調整中）</h3><p>山の恵みを料理に。ランチ付きのリターンでご一緒します。</p></div>
+          <div class="partner"><span class="kind">古民家民宿</span><h3>（調整中）</h3><p>集合場所と、前後の宿泊先として。予約は民宿へ直接。</p></div>
+          <div class="partner"><span class="kind">集落の農家・猟師</span><h3>（調整中）</h3><p>立ち寄り先と、里山の手入れ体験の先生。</p></div>
+          <div class="partner"><span class="kind">柿渋染めの工房</span><h3>柿BUSHI</h3><p>伊自良大実柿の柿渋で、染め体験の先生として。柿渋染め付きのリターンでご一緒します。</p></div>
+        </div>
+        <p class="memo">レストラン・民宿の名前を出すには、事前にお店の了解が必要。宿泊とライドをセットにして売ると旅行業の登録が必要になるので、宿は「紹介だけ・予約は民宿へ直接」にしている。食事とのセットは大丈夫。</p>
+      </section>
+
+      <section class="sec">
+        <h2>参加費が、里山に戻るしくみ</h2>
+        <p>ツアーの参加費の一部は、集落の草刈りや竹林の手入れ、獣害対策に使います。参加者が増えるほど、里山の手入れが続けられます。</p>
+        <div class="stack" aria-hidden="true">
+          <span style="width:50%;background:var(--c1)"></span>
+          <span style="width:10%;background:var(--c6)"></span>
+          <span style="width:10%;background:var(--c4)"></span>
+          <span style="width:15%;background:var(--c3)"></span>
+          <span style="width:15%;background:var(--c7)"></span>
+        </div>
+        <div class="legend">
+          <span class="dot" style="background:var(--c1)"></span><span>地元のガイド</span><span class="amt num">50%</span>
+          <span class="dot" style="background:var(--c6)"></span><span>里山の手入れ（草刈り・竹林・獣害対策）</span><span class="amt num">10%</span>
+          <span class="dot" style="background:var(--c4)"></span><span>立ち寄り先の農家・お店</span><span class="amt num">10%</span>
+          <span class="dot" style="background:var(--c3)"></span><span>eバイク・保険・点検</span><span class="amt num">15%</span>
+          <span class="dot" style="background:var(--c7)"></span><span>運営</span><span class="amt num">15%</span>
+        </div>
+        <p class="memo">割合は仮。「里山を守る」と言うなら、何に・いくら使うかを具体的に見せると信用される。手入れの相手（集落・保全団体など）は未定。</p>
+      </section>
+
+      <section class="sec">
+        <h2>支援金の使い道</h2>
+        <div class="stack" aria-hidden="true">
+          <span style="width:60%;background:var(--c1)"></span>
+          <span style="width:16.7%;background:var(--c2)"></span>
+          <span style="width:8.3%;background:var(--c3)"></span>
+          <span style="width:4.2%;background:var(--c4)"></span>
+          <span style="width:4.2%;background:var(--c5)"></span>
+          <span style="width:4.2%;background:var(--c6)"></span>
+          <span style="width:2.5%;background:var(--c7)"></span>
+        </div>
+        <div class="legend">
+          <span class="dot" style="background:var(--c1)"></span><span>eバイク 4台（山道も走れるタイプ、1台18万円）</span><span class="amt num">¥720,000</span>
+          <span class="dot" style="background:var(--c2)"></span><span>クラファンの手数料（約17%）</span><span class="amt num">¥200,000</span>
+          <span class="dot" style="background:var(--c3)"></span><span>リターンの準備・食事代・送料</span><span class="amt num">¥100,000</span>
+          <span class="dot" style="background:var(--c4)"></span><span>ヘルメット・ライト・鍵・子ども用装備</span><span class="amt num">¥50,000</span>
+          <span class="dot" style="background:var(--c5)"></span><span>保険・1年分の点検</span><span class="amt num">¥50,000</span>
+          <span class="dot" style="background:var(--c6)"></span><span>はじめの里山の手入れ（道具・草刈り）</span><span class="amt num">¥50,000</span>
+          <span class="dot" style="background:var(--c7)"></span><span>試走・英語の案内づくり</span><span class="amt num">¥30,000</span>
+          <span></span><span class="tot">合計</span><span class="amt num tot">¥1,200,000</span>
+        </div>
+        <p class="memo">里山の砂利道も走るので、街乗り用（15万円）より少し上のタイプで計算。本格的なe-MTB（40万円〜）にすると目標は約200万円になる。</p>
+      </section>
+
+      <section class="en" lang="en">
+        <h2>For travelers from abroad</h2>
+        <p>Ride an e-bike with a local guide through rice terraces, cedar forests and thatched-roof farmhouses in Yamagata, Gifu, one of the satoyama villages still alive in central Japan. Part of every tour fee goes to the people who keep this landscape alive. Tours start in spring 2027 with a ride under some 570 cherry trees along the Toba River, in English and Japanese. On the way, stop at a local workshop and dye your own tenugui with kakishibu, made from a persimmon that grows nowhere else in the world.</p>
+        <p class="memo">英語は仮。本番では英語版のページか、海外向けの予約ページへのリンクを置く。</p>
+      </section>
+
+      <section class="sec">
+        <h2>スケジュール</h2>
+        <ol class="sched">
+          <li class="now"><span class="when">2026年12月</span><span>レンタルのeバイクで試走。ガイドの方について修行。ジビエレストラン・古民家民宿・柿BUSHIと相談</span></li>
+          <li><span class="when">2027年1〜2月</span><span>クラファン（1月15日〜2月28日）</span></li>
+          <li><span class="when">2027年3月</span><span>eバイク購入、名前プレートの取り付け、英語の案内づくり、最後の試走</span></li>
+          <li><span class="when">3月下旬〜4月上旬</span><span>鳥羽川の桜並木ライドを実施</span></li>
+          <li><span class="when">2027年5月〜</span><span>田植えの季節から、SATOYAMA体験を開始</span></li>
+          <li><span class="when">2027年秋</span><span>稲刈り・柿の季節のライド、海外の旅行会社への紹介</span></li>
+        </ol>
+      </section>
+
+      <section class="sec">
+        <h2>リスクとチャレンジ</h2>
+        <div class="qa">
+          <div><h3>雨で走れなかったら？</h3><p>中止の場合は別の日に振り替えます。</p></div>
+          <div><h3>桜の開花がずれたら？</h3><p>開花に合わせて日程を決め、2週間前にお知らせします。桜の時期に来られなかった方は、SATOYAMAライドに振り替えられます。</p></div>
+          <div><h3>子どもや年配の方でも大丈夫？</h3><p>ヘルメットの着用を必須にし、参加者全員に保険をかけます。出発前に乗り方の練習をして、ガイドが先頭と最後尾を走ります。小学4年生（身長145cm）から参加できます。</p></div>
+          <div><h3>イノシシやクマは？</h3><p>集落の方に、その日に通る道の状況を確認してから出発します。危ないときはコースを変えます。</p></div>
+          <div><h3>目標に届かなかったら？</h3><p>All-or-Nothing方式なので、支援金は全額お返しします。その場合も、レンタルで小さく続けます。</p></div>
+        </div>
+      </section>
+    </article>
+
+    <article class="story" id="tab-report" hidden>
+      <section class="sec">
+        <h2>活動報告</h2>
+        <p class="memo">公開後に、試走のようす・集落の方の話・ジビエ料理・自転車が届いた日などを載せる場所。週1回くらいが目安。</p>
+      </section>
+    </article>
+
+    <article class="story" id="tab-cheer" hidden>
+      <section class="sec">
+        <h2>応援コメント</h2>
+        <p class="memo">初日に知り合い・ゼミ・山県市の方・協力店のお客さんに支援してもらうと勢いが出る（初日に目標の20〜30%が目安）。</p>
+      </section>
+    </article>
+
+    <aside class="returns" id="returns" aria-label="リターン一覧">
+      <h2>リターンを選ぶ</h2>
+      <div class="toast" id="toast" hidden></div>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="里山を応援">
+        <div class="price num">¥3,000</div>
+        <h3>里山を応援</h3>
+        <p>お礼のメールと、季節ごとの里山の写真つき活動報告をお送りします。</p>
+        <div class="meta"><span>支援者 <b>8</b>人</span><span>お届け 2027年5月〜</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="eバイクに名前を刻む">
+        <div class="price num">¥5,000</div>
+        <h3>eバイクに名前を刻む</h3>
+        <p>里山を走る4台のどれかに、あなたのお名前のプレートを付けます。写真でご報告します。</p>
+        <div class="meta"><span>支援者 <b>12</b>人</span><span>残り <b>28</b> / 40</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="鳥羽川 桜並木ライド 1名">
+        <div class="badges"><span class="badge sk">春だけ</span></div>
+        <div class="price num">¥9,800</div>
+        <h3>鳥羽川 桜並木ライド 1名（約2時間）</h3>
+        <p>約570本の桜並木をeバイクで。eバイク・ヘルメット・保険こみ。現地集合・現地解散。</p>
+        <div class="meta"><span>支援者 <b>9</b>人</span><span>残り <b>31</b> / 40</span><span>実施 2027年3月下旬〜4月上旬</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="SATOYAMAライド 1名">
+        <div class="price num">¥15,000</div>
+        <h3>SATOYAMAライド 1名（半日）</h3>
+        <p>棚田と集落をめぐり、里山の手入れも少し体験。eバイク・ヘルメット・保険こみ。現地集合・現地解散。</p>
+        <div class="meta"><span>支援者 <b>6</b>人</span><span>実施 2027年5月〜12月</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="SATOYAMAライド＋柿BUSHIの柿渋染め体験">
+        <div class="badges"><span class="badge">柿渋染め</span></div>
+        <div class="price num">¥18,000</div>
+        <h3>SATOYAMAライド＋柿BUSHIの柿渋染め体験 1名</h3>
+        <p>半日のライドの途中で工房「柿BUSHI」に立ち寄り、世界でここにしかない伊自良大実柿の柿渋で手ぬぐいを染めます。染めた手ぬぐいはお持ち帰り。eバイク・ヘルメット・保険こみ。</p>
+        <div class="meta"><span>支援者 <b>5</b>人</span><span>残り <b>15</b> / 20</span><span>実施 2027年5月〜12月</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw hot" aria-pressed="false" data-name="SATOYAMAライド＋ジビエランチ">
+        <div class="badges"><span class="badge">いちばん人気</span></div>
+        <div class="price num">¥25,000</div>
+        <h3>SATOYAMAライド＋ジビエランチ 1名</h3>
+        <p>半日のライドのあと、この山でとれた鹿・猪の料理をいただきます。</p>
+        <div class="meta"><span>支援者 <b>7</b>人</span><span>残り <b>23</b> / 30</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="家族で里山ライド（4名）">
+        <div class="badges"><span class="badge fam">家族向け</span></div>
+        <div class="price num">¥40,000</div>
+        <h3>家族で里山ライド（大人2名＋子ども2名）</h3>
+        <p>親子で棚田を走り、田んぼの生きもの探しや竹細工も。子どもは小学4年生から。</p>
+        <div class="meta"><span>支援者 <b>3</b>人</span><span>残り <b>7</b> / 10</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="1台まるごと命名権">
+        <div class="price num">¥50,000</div>
+        <h3>1台まるごと命名権</h3>
+        <p>4台のうち1台に、好きな名前を付けられます。車体に入れ、ツアーでもその名前で呼びます。SATOYAMAライド1名分付き。</p>
+        <div class="meta"><span>支援者 <b>1</b>人</span><span>残り <b>3</b> / 4</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <button type="button" class="rw" aria-pressed="false" data-name="貸し切りライド＋ジビエのディナー">
+        <div class="badges"><span class="badge en">English OK</span></div>
+        <div class="price num">¥150,000</div>
+        <h3>貸し切りライド＋ジビエのディナー（最大4名）</h3>
+        <p>日程を相談して、ご家族や海外からのお客さまと貸し切りで。夜はジビエのコース料理を。英語での案内もできます。</p>
+        <div class="meta"><span>支援者 <b>0</b>人</span><span>残り <b>3</b> / 3</span></div>
+        <span class="pick">✓ 選択中</span>
+      </button>
+
+      <p class="memo">食事付きのリターンは、レストランの実際の値段を聞いてから決める。海外の知り合いを案内したい企業や、留学生を連れてくる大学の先生などに15万円コースを当てる想定。柿渋染め付きは、ライド15,000円に手ぬぐいの体験料（公式の個人料金2,150円）と手数料分をのせて18,000円にした（仮）。</p>
+    </aside>
+  </div>
+</main>
+
+<div class="mbar">
+  <div class="m">支援総額<b>¥456,000</b></div>
+  <a class="cta" href="#returns">支援する</a>
+</div>
+
+<script>
+(function(){
+  var body=document.body, t=document.getElementById('memoToggle');
+  t.addEventListener('click',function(){
+    var hide=!body.classList.contains('hide-memo');
+    body.classList.toggle('hide-memo',hide);
+    t.setAttribute('aria-pressed',String(!hide));
+    t.textContent=hide?'メモを表示':'メモを隠す';
+  });
+
+  var tabs=document.querySelectorAll('.tabs [data-tab]');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===b));});
+      ['story','report','cheer'].forEach(function(k){
+        document.getElementById('tab-'+k).hidden=(k!==b.dataset.tab);
+      });
+    });
+  });
+
+  var slides=document.querySelectorAll('.art .slide'), th=document.querySelectorAll('.thumbs button');
+  th.forEach(function(b,i){
+    b.addEventListener('click',function(){
+      th.forEach(function(x,j){x.setAttribute('aria-pressed',String(j===i));});
+      slides.forEach(function(sl,j){sl.classList.toggle('on',j===i);});
+    });
+  });
+
+  var rws=document.querySelectorAll('.rw'), toast=document.getElementById('toast');
+  rws.forEach(function(r){
+    r.addEventListener('click',function(){
+      rws.forEach(function(x){x.setAttribute('aria-pressed',String(x===r));});
+      toast.hidden=false;
+      toast.textContent='「'+r.dataset.name+'」を選びました。実際のページでは、ここから支払い画面に進みます（試作のため進みません）。';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
