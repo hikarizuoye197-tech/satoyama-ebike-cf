@@ -166,6 +166,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rw .price{font-size:22px;font-weight:700;line-height:1.2}
 .rw h3{font-size:15px}
 .rw p{font-size:13px;color:var(--muted);line-height:1.65}
+.rw .tiers{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:13px;background:var(--surface);border-radius:8px;padding:10px 12px}
+.rw .tiers b{text-align:right}
 .rw .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
 .rw .meta b{color:var(--ink);font-family:var(--f-num)}
 .rw .pick{display:none;font-size:13px;font-weight:700;color:var(--accent)}
@@ -498,7 +500,7 @@ html{scroll-behavior:smooth}
           <dt>時期</dt><dd>2027年3月29日〜4月8日ごろ（開花に合わせて決めます）</dd>
           <dt>距離</dt><dd>約6km（並木の一周は5,730m）</dd>
           <dt>時間</dt><dd>約3時間半（9:30集合、13:00解散）</dd>
-          <dt>人数</dt><dd>1回3名まで・現地集合</dd>
+          <dt>人数</dt><dd>1回4名まで・現地集合</dd>
         </dl>
       </section>
 
@@ -509,7 +511,7 @@ html{scroll-behavior:smooth}
         <dl class="specs">
           <dt>朝ごはんライド</dt><dd>7:00集合、11:45解散</dd>
           <dt>時期</dt><dd>2027年4〜6月</dd>
-          <dt>人数</dt><dd>1回3名まで</dd>
+          <dt>人数</dt><dd>1回4名まで</dd>
         </dl>
       </section>
 
@@ -522,7 +524,7 @@ html{scroll-behavior:smooth}
           <dt>染めるもの</dt><dd>エコバッグ</dd>
           <dt>時間</dt><dd>約5時間（9:00集合、14:00解散）</dd>
           <dt>時期</dt><dd>暑くなる前の4〜6月、または9〜11月（調整中）</dd>
-          <dt>人数</dt><dd>1回3名まで</dd>
+          <dt>人数</dt><dd>1回4名まで</dd>
           <dt>服装</dt><dd>柿渋は付くと取れないので、汚れてもよい服でお越しください</dd>
         </dl>
       </section>
@@ -657,27 +659,30 @@ html{scroll-behavior:smooth}
         <span class="pick">✓ 選択中</span>
       </button>
 
-      <button type="button" class="rw" aria-pressed="false" data-name="桜の木の下でピクニック さくらライド 1名">
+      <button type="button" class="rw" aria-pressed="false" data-name="桜の木の下でピクニック さくらライド 1〜4名">
         <div class="badges"><span class="badge sk">春だけ</span><span class="badge gohan">お弁当つき</span></div>
-        <div class="price num">¥7,500</div>
-        <h3>桜の木の下でピクニック さくらライド 1名</h3>
+        <div class="price num">¥7,500〜</div>
+        <h3>桜の木の下でピクニック さくらライド 1〜4名</h3>
+        <div class="tiers"><span>1人用</span><b class="num">¥7,500</b><span>2人用</span><b class="num">¥14,000</b><span>3人用</span><b class="num">¥20,000</b><span>4人用</span><b class="num">¥26,000</b></div>
         <p>約570本の桜並木をeバイクで走って、桜の下で古民家の料理人のお弁当を広げます。eバイク・ヘルメット・保険こみ。現地集合・現地解散。</p>
-        <div class="meta"><span>支援者 <b>4</b>人</span><span>残り <b>8</b> / 12</span><span>実施 2027年3月29日〜4月8日ごろ</span></div>
+        <div class="meta"><span>支援者 <b>4</b>人</span><span>残り <b>8</b> / 12人分</span><span>実施 2027年3月29日〜4月8日ごろ</span></div>
         <span class="pick">✓ 選択中</span>
       </button>
 
-      <button type="button" class="rw" aria-pressed="false" data-name="最高の朝ごはんを食べにいく 朝ごはんライド 1名">
+      <button type="button" class="rw" aria-pressed="false" data-name="最高の朝ごはんを食べにいく 朝ごはんライド 1〜4名">
         <div class="badges"><span class="badge gohan">里山ごはん</span></div>
-        <div class="price num">¥12,000</div>
-        <h3>最高の朝ごはんを食べにいく 朝ごはんライド 1名</h3>
+        <div class="price num">¥12,000〜</div>
+        <h3>最高の朝ごはんを食べにいく 朝ごはんライド 1〜4名</h3>
+        <div class="tiers"><span>1人用</span><b class="num">¥12,000</b><span>2人用</span><b class="num">¥22,000</b><span>3人用</span><b class="num">¥31,000</b><span>4人用</span><b class="num">¥40,000</b></div>
         <p>朝の田んぼを走って、今年とれたお米のおにぎりの朝ごはんを古民家で。そのあと伊自良湖のほとりでコーヒーを淹れて一休み。お昼ごろに解散です。</p>
-        <div class="meta"><span>支援者 <b>3</b>人</span><span>残り <b>6</b> / 9</span><span>実施 2027年4〜6月</span></div>
+        <div class="meta"><span>支援者 <b>3</b>人</span><span>残り <b>9</b> / 12人分</span><span>実施 2027年4〜6月</span></div>
         <span class="pick">✓ 選択中</span>
       </button>
 
-      <button type="button" class="rw" aria-pressed="false" data-name="ENGAWA Ride 里山ライド 1名">
-        <div class="price num">¥9,000</div>
-        <h3>ENGAWA Ride 里山ライド 1名（半日）</h3>
+      <button type="button" class="rw" aria-pressed="false" data-name="ENGAWA Ride 里山ライド 1〜4名">
+        <div class="price num">¥9,000〜</div>
+        <h3>ENGAWA Ride 里山ライド 1〜4名（半日）</h3>
+        <div class="tiers"><span>1人用</span><b class="num">¥9,000</b><span>2人用</span><b class="num">¥17,000</b><span>3人用</span><b class="num">¥24,000</b><span>4人用</span><b class="num">¥30,000</b></div>
         <p>棚田と集落をめぐり、里山の手入れも少し体験。eバイク・ヘルメット・保険こみ。現地集合・現地解散。</p>
         <div class="meta"><span>支援者 <b>2</b>人</span><span>実施 2027年5月〜12月</span></div>
         <span class="pick">✓ 選択中</span>
@@ -693,27 +698,30 @@ html{scroll-behavior:smooth}
       <button type="button" class="rw" aria-pressed="false" data-name="HOW ABOUT SATOYAMA? 英語で里山ライド">
         <div class="badges"><span class="badge en">English OK</span></div>
         <div class="price num">¥18,000〜</div>
-        <h3>HOW ABOUT SATOYAMA? 英語で里山ライド 1名</h3>
-        <p>朝ごはんライドと渋柿ライドを、通訳つきの英語でご案内します。海外のご友人を招待するギフトにもどうぞ。朝ごはん18,000円／渋柿20,000円。</p>
-        <div class="meta"><span>支援者 <b>0</b>人</span><span>残り <b>5</b> / 5</span><span>実施 2027年4〜6月（渋柿は9〜11月も）</span></div>
+        <h3>HOW ABOUT SATOYAMA? 英語で里山ライド 1〜4名</h3>
+        <div class="tiers"><span>1人用</span><b class="num">朝¥18,000／渋柿¥20,000</b><span>2人用</span><b class="num">朝¥31,000／渋柿¥36,000</b><span>3人用</span><b class="num">朝¥42,000／渋柿¥48,000</b><span>4人用</span><b class="num">朝¥53,000／渋柿¥59,000</b></div>
+        <p>朝ごはんライドと渋柿ライドを、通訳つきの英語でご案内します。海外のご友人を招待するギフトにもどうぞ。表の「朝」は朝ごはんライドです。</p>
+        <div class="meta"><span>支援者 <b>0</b>人</span><span>残り <b>8</b> / 8人分</span><span>実施 2027年4〜6月（渋柿は9〜11月も）</span></div>
         <span class="pick">✓ 選択中</span>
       </button>
 
-      <button type="button" class="rw" aria-pressed="false" data-name="里山暮らしを知る渋柿ライド 1〜3名">
+      <button type="button" class="rw" aria-pressed="false" data-name="里山暮らしを知る渋柿ライド 1〜4名">
         <div class="badges"><span class="badge">柿渋染め</span></div>
         <div class="price num">¥14,800〜</div>
-        <h3>里山暮らしを知る渋柿ライド 1〜3名（約5時間）</h3>
-        <p>1名 14,800円／2名 26,000円／3名 36,000円。伊自良の集落を走って工房「柿BUSHI」へ。柿渋のお話を聞きながら、エコバッグを柿渋で染めます。最後は伊自良湖のほとりでコーヒーを。染めたエコバッグはお持ち帰り。eバイク・ヘルメット・保険こみ。</p>
-        <div class="meta"><span>支援者 <b>0</b>人</span><span>残り <b>9</b> / 9</span><span>実施 2027年4〜6月・9〜11月</span></div>
+        <h3>里山暮らしを知る渋柿ライド 1〜4名（約5時間）</h3>
+        <div class="tiers"><span>1人用</span><b class="num">¥14,800</b><span>2人用</span><b class="num">¥26,000</b><span>3人用</span><b class="num">¥36,000</b><span>4人用</span><b class="num">¥46,000</b></div>
+        <p>伊自良の集落を走って工房「柿BUSHI」へ。柿渋のお話を聞きながら、エコバッグを柿渋で染めます。最後は伊自良湖のほとりでコーヒーを。染めたエコバッグはお持ち帰り。eバイク・ヘルメット・保険こみ。</p>
+        <div class="meta"><span>支援者 <b>0</b>人</span><span>残り <b>12</b> / 12人分</span><span>実施 2027年4〜6月・9〜11月</span></div>
         <span class="pick">✓ 選択中</span>
       </button>
 
-      <button type="button" class="rw" aria-pressed="false" data-name="家族で里山ライド（3名まで）">
+      <button type="button" class="rw" aria-pressed="false" data-name="家族で里山ライド（2〜4名）">
         <div class="badges"><span class="badge fam">家族向け</span></div>
-        <div class="price num">¥24,000</div>
-        <h3>家族で里山ライド（3名まで）</h3>
+        <div class="price num">¥17,000〜</div>
+        <h3>家族で里山ライド（2〜4名）</h3>
+        <div class="tiers"><span>2人用</span><b class="num">¥17,000</b><span>3人用</span><b class="num">¥24,000</b><span>4人用</span><b class="num">¥30,000</b></div>
         <p>親子で棚田を走り、田んぼの生きもの探しや竹細工も。子どもは小学4年生から。</p>
-        <div class="meta"><span>支援者 <b>0</b>人</span><span>残り <b>5</b> / 5</span></div>
+        <div class="meta"><span>支援者 <b>0</b>組</span><span>残り <b>5</b> / 5組</span></div>
         <span class="pick">✓ 選択中</span>
       </button>
 
@@ -832,7 +840,7 @@ html{scroll-behavior:smooth}
             <dt>When</dt><dd>Around March 29 – April 8, 2027 (depending on the blossoms)</dd>
             <dt>Distance</dt><dd>About 6 km</dd>
             <dt>Time</dt><dd>About 3.5 hours (9:30 to 13:00)</dd>
-            <dt>Group</dt><dd>Up to 3 guests; meet on site</dd>
+            <dt>Group</dt><dd>Up to 4 guests; meet on site</dd>
           </dl>
         </section>
 
@@ -843,7 +851,7 @@ html{scroll-behavior:smooth}
           <dl class="specs">
             <dt>Time</dt><dd>7:00 to 11:45</dd>
             <dt>When</dt><dd>April – June 2027</dd>
-            <dt>Group</dt><dd>Up to 3 guests</dd>
+            <dt>Group</dt><dd>Up to 4 guests</dd>
           </dl>
         </section>
 
@@ -856,7 +864,7 @@ html{scroll-behavior:smooth}
             <dt>You'll make</dt><dd>A dyed eco bag</dd>
             <dt>Time</dt><dd>About 5 hours (9:00 to 14:00)</dd>
             <dt>When</dt><dd>April – June or September – November (to be confirmed)</dd>
-            <dt>Group</dt><dd>Up to 3 guests</dd>
+            <dt>Group</dt><dd>Up to 4 guests</dd>
             <dt>Clothing</dt><dd>The dye doesn't wash out, so please wear something you don't mind staining</dd>
           </dl>
         </section>
@@ -984,47 +992,52 @@ html{scroll-behavior:smooth}
           <div class="meta"><span><b>0</b> supporters</span><span>Delivery: from Mar 2027</span></div>
           <span class="pick">✓ Selected</span>
         </button>
-        <button type="button" class="rw" aria-pressed="false" data-name="Sakura Ride: a picnic under the cherry trees, 1 person">
+        <button type="button" class="rw" aria-pressed="false" data-name="Sakura Ride: a picnic under the cherry trees, 1 to 4 people">
           <div class="badges"><span class="badge sk">Spring only</span><span class="badge gohan">With bento</span></div>
-          <div class="price num">¥13,000</div>
-          <h3>Sakura Ride: a picnic under the cherry trees, 1 person</h3>
+          <div class="price num">¥13,000 and up</div>
+          <h3>Sakura Ride: a picnic under the cherry trees, 1 to 4 people</h3>
+          <div class="tiers"><span>1 person</span><b class="num">¥13,000</b><span>2 people</span><b class="num">¥23,000</b><span>3 people</span><b class="num">¥31,000</b><span>4 people</span><b class="num">¥39,000</b></div>
           <p>Ride past about 570 cherry trees and enjoy a farmhouse cook's bento under the blossoms. E-bike, helmet and insurance included. Meet and finish on site.</p>
-          <div class="meta"><span><b>0</b> supporters</span><span><b>3</b> of 3 left</span><span>Around Mar 29 – Apr 8, 2027</span></div>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>4</b> of 4 spots left</span><span>Around Mar 29 – Apr 8, 2027</span></div>
           <span class="pick">✓ Selected</span>
         </button>
 
-        <button type="button" class="rw" aria-pressed="false" data-name="Breakfast Ride, 1 person">
+        <button type="button" class="rw" aria-pressed="false" data-name="Breakfast Ride, 1 to 4 people">
           <div class="badges"><span class="badge gohan">Local food</span></div>
-          <div class="price num">¥18,000</div>
-          <h3>Breakfast Ride, 1 person</h3>
+          <div class="price num">¥18,000 and up</div>
+          <h3>Breakfast Ride, 1 to 4 people</h3>
+          <div class="tiers"><span>1 person</span><b class="num">¥18,000</b><span>2 people</span><b class="num">¥31,000</b><span>3 people</span><b class="num">¥42,000</b><span>4 people</span><b class="num">¥53,000</b></div>
           <p>Ride through the morning rice fields to a farmhouse breakfast of rice balls made with this year's rice, then relax over coffee by Lake Ijira. Finishes around noon.</p>
-          <div class="meta"><span><b>0</b> supporters</span><span><b>3</b> of 3 left</span><span>Apr – Jun 2027</span></div>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>4</b> of 4 spots left</span><span>Apr – Jun 2027</span></div>
           <span class="pick">✓ Selected</span>
         </button>
 
-        <button type="button" class="rw" aria-pressed="false" data-name="ENGAWA Ride: Satoyama Ride, 1 person (half day)">
-          <div class="price num">¥14,000</div>
-          <h3>ENGAWA Ride: Satoyama Ride, 1 person (half day)</h3>
+        <button type="button" class="rw" aria-pressed="false" data-name="ENGAWA Ride: Satoyama Ride, 1 to 4 people (half day)">
+          <div class="price num">¥14,000 and up</div>
+          <h3>ENGAWA Ride: Satoyama Ride, 1 to 4 people (half day)</h3>
+          <div class="tiers"><span>1 person</span><b class="num">¥14,000</b><span>2 people</span><b class="num">¥26,000</b><span>3 people</span><b class="num">¥36,000</b><span>4 people</span><b class="num">¥44,000</b></div>
           <p>Ride through rice terraces and villages, and help care for the land. E-bike, helmet and insurance included. Meet and finish on site.</p>
           <div class="meta"><span><b>0</b> supporters</span><span>May – Dec 2027</span></div>
           <span class="pick">✓ Selected</span>
         </button>
 
-        <button type="button" class="rw" aria-pressed="false" data-name="Shibugaki Ride: persimmon dyeing, 1 to 3 people (about 5 hours)">
+        <button type="button" class="rw" aria-pressed="false" data-name="Shibugaki Ride: persimmon dyeing, 1 to 4 people (about 5 hours)">
           <div class="badges"><span class="badge">Persimmon dyeing</span></div>
           <div class="price num">¥20,000 and up</div>
-          <h3>Shibugaki Ride: persimmon dyeing, 1 to 3 people (about 5 hours)</h3>
-          <p>1 person ¥20,000 / 2 people ¥36,000 / 3 people ¥48,000. Ride through the villages of Ijira to the Kaki BUSHI workshop, hear the story of kakishibu, and dye an eco bag to take home. Ends with coffee by Lake Ijira. E-bike, helmet and insurance included.</p>
-          <div class="meta"><span><b>0</b> supporters</span><span><b>3</b> of 3 left</span><span>Apr – Jun, Sep – Nov 2027</span></div>
+          <h3>Shibugaki Ride: persimmon dyeing, 1 to 4 people (about 5 hours)</h3>
+          <div class="tiers"><span>1 person</span><b class="num">¥20,000</b><span>2 people</span><b class="num">¥36,000</b><span>3 people</span><b class="num">¥48,000</b><span>4 people</span><b class="num">¥59,000</b></div>
+          <p>Ride through the villages of Ijira to the Kaki BUSHI workshop, hear the story of kakishibu, and dye an eco bag to take home. Ends with coffee by Lake Ijira. E-bike, helmet and insurance included.</p>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>4</b> of 4 spots left</span><span>Apr – Jun, Sep – Nov 2027</span></div>
           <span class="pick">✓ Selected</span>
         </button>
 
-        <button type="button" class="rw" aria-pressed="false" data-name="Family Satoyama Ride (up to 3 people)">
+        <button type="button" class="rw" aria-pressed="false" data-name="Family Satoyama Ride (2 to 4 people)">
           <div class="badges"><span class="badge fam">For families</span></div>
-          <div class="price num">¥36,000</div>
-          <h3>Family Satoyama Ride (up to 3 people)</h3>
+          <div class="price num">¥26,000 and up</div>
+          <h3>Family Satoyama Ride (2 to 4 people)</h3>
+          <div class="tiers"><span>2 people</span><b class="num">¥26,000</b><span>3 people</span><b class="num">¥36,000</b><span>4 people</span><b class="num">¥44,000</b></div>
           <p>Ride the rice terraces together, look for creatures in the paddies and try bamboo crafts. Children from about age 9 or 10.</p>
-          <div class="meta"><span><b>0</b> supporters</span><span><b>2</b> of 2 left</span></div>
+          <div class="meta"><span><b>0</b> groups</span><span><b>2</b> of 2 groups left</span></div>
           <span class="pick">✓ Selected</span>
         </button>
 
