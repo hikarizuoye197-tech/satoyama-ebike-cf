@@ -200,6 +200,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .food h2{border-left-color:var(--c1)}
 .badge.gohan{background:var(--c1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 英語の半分 */
+html{scroll-behavior:smooth}
+.langs{display:flex;align-items:center;gap:14px}
+.langs a,.enband a{font-size:13px;font-weight:700;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:3px 12px;text-decoration:none;white-space:nowrap}
+.enhalf{border-top:6px solid var(--accent)}
+.enband{background:var(--accent-soft)}
+.enband .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.enband p{font-size:13px;line-height:1.6;color:var(--muted)}
+.enk{font-family:var(--f-num);font-weight:700;font-size:22px;line-height:1.3}
+.enhalf .returns{top:16px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+.enhalf .sched li{grid-template-columns:130px 1fr}
+@media (max-width:860px){
+  .jahalf .body{padding-bottom:48px}
+  .enhalf .returns{max-height:none}
+}
+@media (max-width:520px){.enhalf .sched li{grid-template-columns:96px 1fr}.langs .crumb{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -212,11 +229,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <header class="topbar">
   <div class="wrap">
     <div class="site">クラファン画面のイメージ<small>（サイト名は未定）</small></div>
-    <div class="crumb">地域 › 岐阜県 › 山県市</div>
+    <div class="langs"><span class="crumb">地域 › 岐阜県 › 山県市</span><a href="#english" lang="en">English ↓</a></div>
   </div>
 </header>
 
-<main>
+<main id="top">
   <section class="wrap hero">
     <div>
       <div class="cat">
@@ -400,6 +417,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </aside>
   </section>
 
+  <div class="jahalf" id="japanese">
   <nav class="tabs" aria-label="ページ内の切り替え">
     <div class="wrap" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-tab="story">ストーリー</button>
@@ -554,11 +572,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </div>
       </section>
 
-      <section class="en" lang="en">
-        <h2>For travelers from abroad</h2>
-        <p>ENGAWA Ride takes you on an e-bike with a local guide through rice terraces, cedar forests and old farmhouses in Yamagata, Gifu, one of the satoyama villages still alive in central Japan. Part of every tour fee goes to the people who keep this landscape alive. Tours start in spring 2027 with a ride under some 570 cherry trees along the Toba River, in English and Japanese. On the Breakfast Ride, enjoy a rice-ball breakfast at an old farmhouse after a morning ride through the rice fields. On the Shibugaki Ride, ride through the villages of Ijira to a local workshop and dye your own eco bag with kakishibu, made from a persimmon that grows nowhere else in the world, with an interpreter.</p>
-      </section>
-
       <section class="sec">
         <h2>スケジュール</h2>
         <ol class="sched">
@@ -709,9 +722,317 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
     </aside>
   </div>
+  </div>
+
+  <section class="enhalf" id="english" lang="en">
+    <div class="enband">
+      <div class="wrap">
+        <div><span class="enk">English</span><p>This is a prototype, not a live crowdfunding page. Prices, dates, rewards and partners are all provisional.</p></div>
+        <a href="#top" lang="ja">↑ 日本語</a>
+      </div>
+    </div>
+
+    <div class="wrap hero">
+      <div>
+        <div class="cat">
+          <span class="tag">Protecting satoyama</span><span class="tag">Outdoors</span><span class="tag sk">Cherry blossoms</span><span class="tag k">Persimmon dyeing</span><span class="tag">Local food</span>
+        </div>
+        <h2 class="ptitle">It is still here, for now. Help us start ENGAWA Ride, an e-bike tour through the satoyama of Yamagata, Gifu, and pass this landscape on.</h2>
+        <div class="art"><img src="photos/hero2_shiba_yama.jpg" alt="A Shiba dog walking beside rice fields at the foot of autumn mountains" loading="lazy"><span class="cap">Rice fields at the foot of the mountains, November</span></div>
+        <div class="owner"><span class="ava">BD</span><span>Project by Hikari Sano (BEYOND DESTINATIONS)</span></div>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="lbl">Raised so far (example)</div>
+          <div class="big num">¥190,400</div>
+          <div class="bar" aria-hidden="true"><i></i></div>
+          <div class="goal"><span><b>38%</b> funded</span><span>Goal <span class="num">¥500,000</span></span></div>
+        </div>
+        <div class="pair">
+          <div><div class="lbl">Supporters</div><div class="v num">31</div></div>
+          <div><div class="lbl">Time left</div><div class="v num">21<small> days</small></div></div>
+        </div>
+        <a class="cta" href="#returns-en">Support this project</a>
+        <p class="method"><b>All-or-nothing</b>: pledges are only collected if we reach the goal. If we don't, everyone is refunded in full.<br>Campaign period: February 1 – March 7, 2027 (provisional)</p>
+      </div>
+    </div>
+
+    <div class="wrap body">
+      <article class="story">
+        <section class="sec">
+          <p class="lead">Rice fields, cedar-covered mountains, old farmhouses. In Yamagata City, Gifu, the landscape of Japan's satoyama, the countryside where people and nature live side by side, is only just holding on. Fewer people are left to look after it each year, and we can't be sure the same view will be here in ten years.</p>
+          <p>Hello! I'm Hikari Sano, and I was born and raised in Yamagata City, Gifu Prefecture.</p>
+          <p>My hometown is slowly losing its energy. I worry that one day there will be no one left here.</p>
+          <p>I had planned to leave too, once I found a job. Then I began studying tourism at Gifu University's Faculty of Regional Studies and working with the city on a tourism branding project, and I started to notice the beauty that had been around me all along.</p>
+          <p>I have always loved walking the paths between the rice fields here, with the mountains behind them and the colors changing every season. To people who live here, it is just an ordinary view. I want many more people to see it, so I decided to start a cycling tour by e-bike.</p>
+          <p>For satoyama to survive, people need to visit, money needs to stay in the community, and there has to be a reason to keep caring for the land. ENGAWA Ride, a guided e-bike tour, is my first step. An <i>engawa</i> is the wooden veranda of a Japanese house, where neighbors sit down and chat. I chose the name because I want this to be a tour where locals and visitors meet, and where you come back to see the people, not just the scenery. This campaign will pay for three e-bikes for the tours.</p>
+        </section>
+
+        <figure class="photos">
+          <img src="photos/story1_shiba.jpg" alt="A Shiba dog on a path beside harvested rice fields" width="720" height="900" loading="lazy">
+          <img src="photos/story2_michi.jpg" alt="A narrow path between rice fields and mountains in the morning light" width="720" height="900" loading="lazy">
+          <figcaption>The paths I have walked for years, just after the rice harvest (November 2026). We'll ride slowly along roads like these.</figcaption>
+        </figure>
+
+        <section class="sec">
+          <h2>Who we'd love to welcome</h2>
+          <div class="who">
+            <div><span class="rank">First of all</span><h3>Travelers from abroad</h3><p>If you want to see satoyama where people really live, quite different from Kyoto or Takayama, we'll guide you in English.</p></div>
+            <div><span class="rank sub">And also</span><h3>Families from the city</h3><p>We're about an hour from Nagoya. Children can ride with us from about age 9 or 10 (at least 145 cm tall).</p></div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2>A day in the satoyama (example)</h2>
+          <ol class="day">
+            <li><span class="t">9:30</span><div><h3>Meet at an old farmhouse</h3><p>Please make your own way to the meeting point. If you stay at a farmhouse inn the night before, you can simply walk over.</p></div></li>
+            <li><span class="t">10:00</span><div><h3>Riding practice and an introduction</h3><p>Your guide explains how the fields and mountains here have been looked after.</p></div></li>
+            <li><span class="t">10:30</span><div><h3>Ride through rice terraces and villages</h3><p>Hills are easy on an e-bike. We stop by a farmer's field and a charcoal-making hut.</p></div></li>
+            <li><span class="t">12:30</span><div><h3>Lunch</h3><p>Eat and rest, surrounded by the satoyama.</p></div></li>
+            <li><span class="t">14:00</span><div><h3>Lend a hand</h3><p>Spend about 30 minutes with local people, cutting bamboo or clearing grass.</p></div></li>
+            <li><span class="t">14:45</span><div><h3>Persimmon dyeing at Kaki BUSHI<span class="opt">Optional</span></h3><p>Dye an eco bag with <i>kakishibu</i>, a dye made from the juice of the Ijira Omigaki persimmon, which grows only in Yamagata City. The bag is yours to keep.</p></div></li>
+            <li><span class="t">16:00</span><div><h3>Finish</h3><p>Without the dyeing, the day ends at 15:00. You can also stay another night at the farmhouse inn.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="sec spring">
+          <h2>Our first spring: the cherry trees of the Toba River</h2>
+          <p>About 570 cherry trees line a car-free path along the banks of the Toba River. Even in full bloom, you won't find the crowds of the famous spots. This is where our first rides will take place.</p>
+          <p>After a loop of the river, we open a bento made by a local farmhouse cook under the blossoms: rice balls made with this year's rice, spring vegetables and wild mountain greens. We hope you'll come back for rice planting in May, and for the harvest and persimmons in autumn.</p>
+          <dl class="specs">
+            <dt>When</dt><dd>Around March 29 – April 8, 2027 (depending on the blossoms)</dd>
+            <dt>Distance</dt><dd>About 6 km</dd>
+            <dt>Time</dt><dd>About 3.5 hours (9:30 to 13:00)</dd>
+            <dt>Group</dt><dd>Up to 3 guests; meet on site</dd>
+          </dl>
+        </section>
+
+        <section class="sec food">
+          <h2>A satoyama breakfast from a farmhouse kitchen</h2>
+          <p>Together with a cook who works in an old farmhouse in Yamagata City, we're creating a ride where you get to know the satoyama by eating. First you ride and get hungry, then you enjoy what the land has grown.</p>
+          <p>We set off through the morning mist over the rice fields, then sit down to a breakfast of rice balls made with this year's rice. Afterwards we brew coffee on the shore of Lake Ijira before heading back. You'll be finished around noon, so it works well as a day trip from Nagoya.</p>
+          <dl class="specs">
+            <dt>Time</dt><dd>7:00 to 11:45</dd>
+            <dt>When</dt><dd>April – June 2027</dd>
+            <dt>Group</dt><dd>Up to 3 guests</dd>
+          </dl>
+        </section>
+
+        <section class="sec autumn">
+          <h2>Dye with a persimmon found nowhere else in the world</h2>
+          <p>The northern part of the former village of Ijira is home to the Ijira Omigaki, a very astringent persimmon. It grows only in this area and is certified as a traditional Hida-Mino vegetable.</p>
+          <p>The dye made from it, Ijira kakishibu, was revived after half a century with the help of local people. On the Shibugaki Ride (<i>shibugaki</i> means astringent persimmon), we cycle slowly through the villages of Ijira to the Kaki BUSHI workshop, where you'll hear the story of the dye and color your own eco bag. Then we ride on to Lake Ijira for coffee by the water.</p>
+          <dl class="specs">
+            <dt>Where</dt><dd>The villages of Ijira, the Kaki BUSHI workshop and Lake Ijira</dd>
+            <dt>You'll make</dt><dd>A dyed eco bag</dd>
+            <dt>Time</dt><dd>About 5 hours (9:00 to 14:00)</dd>
+            <dt>When</dt><dd>April – June or September – November (to be confirmed)</dd>
+            <dt>Group</dt><dd>Up to 3 guests</dd>
+            <dt>Clothing</dt><dd>The dye doesn't wash out, so please wear something you don't mind staining</dd>
+          </dl>
+        </section>
+
+        <section class="sec food">
+          <h2>Summer in the bamboo grove, with flowing noodles</h2>
+          <p>In the summer holidays we head for the bamboo grove. We ride through the villages while the morning is still cool, then cut bamboo and make our own cups.</p>
+          <p>Lunch is <i>nagashi somen</i>: thin noodles sent down a split-bamboo slide with running water, for you to catch with chopsticks. The bamboo needs cutting anyway, and here that work becomes part of the summer fun.</p>
+          <dl class="specs">
+            <dt>When</dt><dd>Late July – August 2027 (to be confirmed)</dd>
+            <dt>You'll make</dt><dd>A bamboo cup to take home</dd>
+            <dt>Group</dt><dd>One private group per day (up to 3 guests)</dd>
+            <dt>Price</dt><dd>¥30,000 per group</dd>
+          </dl>
+        </section>
+
+        <section class="sec">
+          <h2>The people we work with</h2>
+          <div class="partners">
+            <div class="partner"><span class="kind">Farmhouse cook</span><h3>(To be confirmed)</h3><p>Makes our breakfasts and cherry blossom bento with local ingredients.</p></div>
+            <div class="partner"><span class="kind">Farmhouse inn</span><h3>(To be confirmed)</h3><p>Our meeting point, and a place to stay before or after. Please book directly with the inn.</p></div>
+            <div class="partner"><span class="kind">Farmers and hunters</span><h3>(To be confirmed)</h3><p>Welcome us along the way and teach us how the land is cared for.</p></div>
+            <div class="partner"><span class="kind">Bamboo teacher</span><h3>(To be confirmed)</h3><p>Shows us how to make bamboo cups and the noodle slide in summer.</p></div>
+            <div class="partner"><span class="kind">Persimmon dye workshop</span><h3>Kaki BUSHI</h3><p>Teaches the dyeing. Joins us for the Shibugaki Ride and the cream cheese persimmon reward.</p></div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2>How your tour fee supports the satoyama</h2>
+          <p>Part of every fee goes toward cutting grass, caring for bamboo groves and protecting crops from wild animals. The more people join, the longer this work can continue.</p>
+          <div class="stack" aria-hidden="true">
+          <span style="width:50%;background:var(--c1)"></span>
+          <span style="width:10%;background:var(--c6)"></span>
+          <span style="width:10%;background:var(--c4)"></span>
+          <span style="width:15%;background:var(--c3)"></span>
+          <span style="width:15%;background:var(--c7)"></span>
+        </div>
+        <div class="legend">
+          <span class="dot" style="background:var(--c1)"></span><span>Local guides</span><span class="amt num">50%</span>
+          <span class="dot" style="background:var(--c6)"></span><span>Caring for the land (grass, bamboo, wildlife)</span><span class="amt num">10%</span>
+          <span class="dot" style="background:var(--c4)"></span><span>Farms and shops we visit</span><span class="amt num">10%</span>
+          <span class="dot" style="background:var(--c3)"></span><span>E-bikes, insurance, maintenance</span><span class="amt num">15%</span>
+          <span class="dot" style="background:var(--c7)"></span><span>Running the tours</span><span class="amt num">15%</span>
+        </div>
+        </section>
+
+        <section class="sec">
+          <h2>How we'll use the funds</h2>
+          <div class="stack" aria-hidden="true">
+          <span style="width:42%;background:var(--c1)"></span>
+          <span style="width:18.7%;background:var(--c2)"></span>
+          <span style="width:25.3%;background:var(--c3)"></span>
+          <span style="width:6%;background:var(--c4)"></span>
+          <span style="width:6%;background:var(--c5)"></span>
+          <span style="width:2%;background:var(--c6)"></span>
+        </div>
+        <div class="legend">
+          <span class="dot" style="background:var(--c1)"></span><span>3 e-bikes (¥70,000 each)</span><span class="amt num">¥210,000</span>
+          <span class="dot" style="background:var(--c2)"></span><span>Crowdfunding fees (about 18.7%, tax included)</span><span class="amt num">¥93,500</span>
+          <span class="dot" style="background:var(--c3)"></span><span>Rewards, meals, workshop fees and shipping</span><span class="amt num">¥126,500</span>
+          <span class="dot" style="background:var(--c4)"></span><span>Helmets, lights and locks</span><span class="amt num">¥30,000</span>
+          <span class="dot" style="background:var(--c5)"></span><span>Insurance and maintenance</span><span class="amt num">¥30,000</span>
+          <span class="dot" style="background:var(--c6)"></span><span>First satoyama care (tools, grass cutting)</span><span class="amt num">¥10,000</span>
+          <span></span><span class="tot">Total</span><span class="amt num tot">¥500,000</span>
+        </div>
+        </section>
+
+        <section class="sec">
+          <h2>Schedule</h2>
+          <ol class="sched">
+            <li class="now"><span class="when">Dec 2026</span><span>First trial on the 27th (bamboo cups and charcoal). Talks with the cook, the inn and Kaki BUSHI</span></li>
+            <li><span class="when">Jan 2027</span><span>Second trial on the 17th (persimmon dyeing). Rewards finalized</span></li>
+            <li><span class="when">Feb – early Mar</span><span>Crowdfunding (February 1 – March 7)</span></li>
+            <li><span class="when">Mar 2027</span><span>Buy the e-bikes, send thank-you letters, prepare English guiding, final test rides</span></li>
+            <li><span class="when">Late Mar – early Apr</span><span>Sakura Ride (cherry trees and bento)</span></li>
+            <li><span class="when">Apr – Jun 2027</span><span>Breakfast Ride and Shibugaki Ride. Satoyama Ride begins in the rice-planting season</span></li>
+            <li><span class="when">Late Jul – Aug</span><span>Summer ride with bamboo and flowing noodles (to be confirmed)</span></li>
+            <li><span class="when">Autumn 2027</span><span>Harvest and persimmon season rides. Introductions to overseas travel companies</span></li>
+          </ol>
+        </section>
+
+        <section class="sec">
+          <h2>Risks and questions</h2>
+          <div class="qa">
+            <div><h3>What if it rains?</h3><p>If we have to cancel, we'll move your ride to another day.</p></div>
+            <div><h3>What if the cherry trees bloom early or late?</h3><p>We'll set the dates to match the blossoms and let you know two weeks ahead. If you can't make it, you can switch to the Satoyama Ride.</p></div>
+            <div><h3>Is it suitable for children and older guests?</h3><p>Helmets are required and every guest is insured. We practice before setting off, and guides ride at the front and back. Children can join from about age 9 or 10 (at least 145 cm tall).</p></div>
+            <div><h3>What about wild boar and bears?</h3><p>We check that day's route with local residents before we leave, and change course if there is any danger.</p></div>
+            <div><h3>What if you don't reach the goal?</h3><p>All pledges are refunded in full. We'll still carry on in a small way with rental bikes.</p></div>
+          </div>
+        </section>
+      </article>
+
+      <aside class="returns" id="returns-en" aria-label="Rewards">
+        <h2>Choose a reward</h2>
+        <div class="toast" hidden></div>
+        <button type="button" class="rw" aria-pressed="false" data-name="Cheer for Yamagata City">
+          <div class="price num">¥1,000</div>
+          <h3>Cheer for Yamagata City</h3>
+          <p>A thank-you email for simply cheering us on. No item will be sent.</p>
+          <div class="meta"><span><b>5</b> supporters</span><span>Delivery: Mar–Apr 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Support the satoyama">
+          <div class="price num">¥3,000</div>
+          <h3>Support the satoyama</h3>
+          <p>A thank-you email, plus photo updates from the satoyama each season.</p>
+          <div class="meta"><span><b>4</b> supporters</span><span>Delivery: from May 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="A handwritten letter from Yamagata">
+          <div class="price num">¥5,000</div>
+          <h3>A handwritten letter from Yamagata</h3>
+          <p>A thank-you letter handwritten by Hikari Sano, with a photo postcard of the local satoyama.</p>
+          <div class="meta"><span><b>6</b> supporters</span><span><b>94</b> of 100 left</span><span>Delivery: Mar–Apr 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Taste it at home: cream cheese persimmons">
+          <div class="badges"><span class="badge">Kaki BUSHI</span></div>
+          <div class="price num">¥6,000</div>
+          <h3>Taste it at home: cream cheese persimmons</h3>
+          <p>Five of Kaki BUSHI's dried Ijira Omigaki persimmons filled with cream cheese, in a wooden box. A taste of Yamagata City for those who live too far away to join a tour.</p>
+          <div class="meta"><span><b>6</b> supporters</span><span>Quantity to be confirmed</span><span>Delivery: from Mar 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Sakura Ride: a picnic under the cherry trees, 1 person">
+          <div class="badges"><span class="badge sk">Spring only</span><span class="badge gohan">With bento</span></div>
+          <div class="price num">¥7,500</div>
+          <h3>Sakura Ride: a picnic under the cherry trees, 1 person</h3>
+          <p>Ride past about 570 cherry trees and enjoy a farmhouse cook's bento under the blossoms. E-bike, helmet and insurance included. Meet and finish on site.</p>
+          <div class="meta"><span><b>4</b> supporters</span><span><b>8</b> of 12 left</span><span>Around Mar 29 – Apr 8, 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Breakfast Ride, 1 person">
+          <div class="badges"><span class="badge gohan">Local food</span></div>
+          <div class="price num">¥9,800</div>
+          <h3>Breakfast Ride, 1 person</h3>
+          <p>Ride through the morning rice fields to a farmhouse breakfast of rice balls made with this year's rice, then relax over coffee by Lake Ijira. Finishes around noon.</p>
+          <div class="meta"><span><b>3</b> supporters</span><span><b>6</b> of 9 left</span><span>Apr – Jun 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="ENGAWA Ride: Satoyama Ride, 1 person (half day)">
+          <div class="price num">¥9,000</div>
+          <h3>ENGAWA Ride: Satoyama Ride, 1 person (half day)</h3>
+          <p>Ride through rice terraces and villages, and help care for the land. E-bike, helmet and insurance included. Meet and finish on site.</p>
+          <div class="meta"><span><b>2</b> supporters</span><span>May – Dec 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="HOW ABOUT SATOYAMA? Rides in English, 1 person">
+          <div class="badges"><span class="badge en">In English</span></div>
+          <div class="price num">¥13,800 and up</div>
+          <h3>HOW ABOUT SATOYAMA? Rides in English, 1 person</h3>
+          <p>The Breakfast Ride or the Shibugaki Ride with an English interpreter. Also a lovely gift for a friend overseas. Breakfast ¥13,800 / Shibugaki ¥18,800.</p>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>5</b> of 5 left</span><span>Apr – Jun 2027 (Shibugaki also Sep – Nov)</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Shibugaki Ride: persimmon dyeing, 1 person (about 5 hours)">
+          <div class="badges"><span class="badge">Persimmon dyeing</span></div>
+          <div class="price num">¥14,800</div>
+          <h3>Shibugaki Ride: persimmon dyeing, 1 person (about 5 hours)</h3>
+          <p>Ride through the villages of Ijira to the Kaki BUSHI workshop, hear the story of kakishibu, and dye an eco bag to take home. Ends with coffee by Lake Ijira. E-bike, helmet and insurance included.</p>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>9</b> of 9 left</span><span>Apr – Jun, Sep – Nov 2027</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Family Satoyama Ride (up to 3 people)">
+          <div class="badges"><span class="badge fam">For families</span></div>
+          <div class="price num">¥24,000</div>
+          <h3>Family Satoyama Ride (up to 3 people)</h3>
+          <p>Ride the rice terraces together, look for creatures in the paddies and try bamboo crafts. Children from about age 9 or 10.</p>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>5</b> of 5 left</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Bamboo and flowing noodles: summer ride, 1 private group">
+          <div class="badges"><span class="badge gohan">Summer</span></div>
+          <div class="price num">¥30,000</div>
+          <h3>Bamboo and flowing noodles: summer ride, 1 private group</h3>
+          <p>A private ride for one group of up to 3, whether family or friends. Ride in the cool of the morning, make bamboo cups, then enjoy noodles from a bamboo slide. Your cup is yours to keep. E-bikes, helmets and insurance included.</p>
+          <div class="meta"><span><b>1</b> group</span><span><b>2</b> of 3 left</span><span>Late Jul – Aug 2027 (to be confirmed)</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+        <button type="button" class="rw" aria-pressed="false" data-name="Name an e-bike">
+          <div class="price num">¥30,000</div>
+          <h3>Name an e-bike</h3>
+          <p>Choose a name for one of our three e-bikes. We'll put it on the frame and use it on every tour. Includes one Satoyama Ride.</p>
+          <div class="meta"><span><b>0</b> supporters</span><span><b>3</b> of 3 left</span></div>
+          <span class="pick">✓ Selected</span>
+        </button>
+
+      </aside>
+    </div>
+  </section>
 </main>
 
-<div class="mbar">
+<div class="mbar" id="mbar">
   <div class="m">支援総額<b>¥190,400</b></div>
   <a class="cta" href="#returns">支援する</a>
 </div>
@@ -737,14 +1058,29 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     });
   });
 
-  var rws=document.querySelectorAll('.rw'), toast=document.getElementById('toast');
-  rws.forEach(function(r){
-    r.addEventListener('click',function(){
-      rws.forEach(function(x){x.setAttribute('aria-pressed',String(x===r));});
-      toast.hidden=false;
-      toast.textContent='「'+r.dataset.name+'」を選びました。実際のページでは、ここから支払い画面に進みます（試作のため進みません）。';
+  document.querySelectorAll('.returns').forEach(function(box){
+    var en=!!box.closest('#english'), rws=box.querySelectorAll('.rw'), toast=box.querySelector('.toast');
+    rws.forEach(function(r){
+      r.addEventListener('click',function(){
+        rws.forEach(function(x){x.setAttribute('aria-pressed',String(x===r));});
+        toast.hidden=false;
+        toast.textContent=en
+          ? 'You chose "'+r.dataset.name+'". On the real page you would go on to payment here (this is only a prototype).'
+          : '「'+r.dataset.name+'」を選びました。実際のページでは、ここから支払い画面に進みます（試作のため進みません）。';
+      });
     });
   });
+
+  /* スマホ下のボタンを、見ている半分の言葉に合わせる */
+  var half=document.getElementById('english'), mbar=document.getElementById('mbar'), isEn=null;
+  function sync(){
+    var e=half.getBoundingClientRect().top<innerHeight/2;
+    if(e===isEn) return; isEn=e;
+    mbar.lang=e?'en':'ja';
+    mbar.querySelector('.m').firstChild.nodeValue=e?'Raised (example)':'支援総額';
+    var a=mbar.querySelector('.cta'); a.textContent=e?'Support':'支援する'; a.href=e?'#returns-en':'#returns';
+  }
+  addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); sync();
 })();
 </script>
 
